@@ -1,0 +1,24 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-backstage
+  title: kubriX platform Showcase
+  description: |
+    This is the kubriX platform Showcase of Backstage
+  links:
+    - title: kubriX Website
+      url: https://kubrix.io
+  annotations:
+    github.com/project-slug: suxess-it/kubriX
+    backstage.io/kubernetes-label-selector: 'app.kubernetes.io/instance=sx-backstage'
+    argocd/app-name: "sx-backstage"
+    backstage.io/techdocs-ref: url:https://github.com/suxess-it/website/tree/gh-pages/docs
+    backstage.io/kubernetes-namespace: backstage
+    backstage.io/kubernetes-id: sx-backstage
+    backstage.io/adr-location: https://github.com/suxess-it/kubriX/tree/main/backstage-resources/adr
+spec:
+  type: service
+  owner: kubrix
+  lifecycle: production
+  dependsOn:
+    - resource:argocd
